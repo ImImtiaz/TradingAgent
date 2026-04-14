@@ -1,0 +1,92 @@
+# =============================================================================
+# regime-trader — master configuration
+# All tuneable parameters live here; values are loaded at startup.
+# Override any value with an environment variable: REGIME_<SECTION>_<KEY>
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Broker / execution settings
+# ---------------------------------------------------------------------------
+broker:
+  paper_trading: true                  # true → Alpaca paper endpoint
+  symbols:
+    - SPY
+    - QQQ
+    - AAPL
+    - MSFT
+    - AMZN
+    - GOOGL
+    - NVDA
+    - META
+    - TSLA
+    - AMD
+  timeframe: "1Day"                    # Alpaca bar timeframe (1Min, 5Min, 1Hour, 1Day)
+
+# ---------------------------------------------------------------------------
+# Hidden Markov Model — regime detection
+# ---------------------------------------------------------------------------
+hmm:
+  n_candidates: [3, 4, 5, 6, 7]       # Number of hidden states to try per BIC search
+  n_init: 10                           # Random restarts per candidate (higher → more stable)
+  covariance_type: "full"              # Covariance structure: full | tied | diag | spherical
+  min_train_bars: 252                  # Minimum bars required before fitting (≈1 trading year)
+  stability_bars: 3                    # Consecutive bars a regime must persist to be confirmed
+  flicker_window: 20                   # Rolling window (bars) for flicker-rate calculation
+  flicker_threshold: 4                 # Max regime changes per flicker_window before dampening
+  min_confidence: 0.55                 # Minimum posterior probability to accept a regime label
+
+# ---------------------------------------------------------------------------
+# Volatility-based allocation strategies
+# ---------------------------------------------------------------------------
+strategy:
+  # Equity allocation fractions (0–1) per regime
+  low_vol_allocation: 0.95             # Fully invested in trending low-vol regime
+  mid_vol_allocation_trend: 0.95      # Trending mid-vol: stay largely invested
+  mid_vol_allocation_no_trend: 0.60   # Choppy mid-vol: reduce exposure
+  high_vol_allocation: 0.60           # High-vol / stress regime: defensive posture
+
+  # Leverage multipliers (applied on top of allocation)
+  low_vol_leverage: 1.25              # Light leverage allowed in calm trending markets
+
+  # Rebalancing
+  rebalance_threshold: 0.10           # Drift (fraction of target) that triggers rebalance
+
+  # Regime uncertainty penalty
+  uncertainty_size_mult: 0.50         # Scale positions by this factor when confidence is low
+
+# ---------------------------------------------------------------------------
+# Risk management
+# ---------------------------------------------------------------------------
+risk:
+  # Per-trade / position limits
+  max_risk_per_trade: 0.01            # Max portfolio fraction risked on a single trade (1 %)
+  max_exposure: 0.80                  # Max total gross exposure as fraction of equity
+  max_leverage: 1.25                  # Hard leverage cap (notional / equity)
+  max_single_position: 0.15          # Max weight of any single symbol (15 %)
+  max_concurrent: 5                   # Max number of simultaneously open positions
+  max_daily_trades: 20                # Circuit breaker: halt new orders after N fills today
+
+  # Drawdown controls (fractions of equity)
+  daily_dd_reduce: 0.02               # Reduce position sizes 50 % when daily DD hits this
+  daily_dd_halt: 0.03                 # Halt all new entries when daily DD hits this (3 %)
+  weekly_dd_reduce: 0.05              # Reduce position sizes at this weekly DD threshold
+  weekly_dd_halt: 0.07                # Halt trading at this weekly DD threshold (7 %)
+  max_dd_from_peak: 0.10              # Maximum tolerated drawdown from equity peak (10 %)
+
+# ---------------------------------------------------------------------------
+# Backtesting / walk-forward simulation
+# ---------------------------------------------------------------------------
+backtest:
+  slippage_pct: 0.0005               # One-way slippage per trade (5 bps)
+  initial_capital: 100000            # Starting portfolio value in USD
+  train_window: 252                  # In-sample training bars per fold (≈1 year)
+  test_window: 126                   # Out-of-sample test bars per fold (≈6 months)
+  step_size: 126                     # Walk-forward step in bars (≈6 months)
+  risk_free_rate: 0.045              # Annual risk-free rate for Sharpe calculation (4.5 %)
+
+# ---------------------------------------------------------------------------
+# Monitoring & alerting
+# ---------------------------------------------------------------------------
+monitoring:
+  dashboard_refresh_seconds: 5       # How often the terminal dashboard redraws
+  alert_rate_limit_minutes: 15       # Minimum minutes between duplicate alerts

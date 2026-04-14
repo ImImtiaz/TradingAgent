@@ -1,0 +1,158 @@
+{
+  "timestamp": "2026-04-13T13:30:20.319957+00:00",
+  "regime": "STRONG_BEAR",
+  "strategy": "MidVolCautious",
+  "signals": [
+    {
+      "symbol": "SPY",
+      "direction": "LONG",
+      "strategy": "MidVolCautious",
+      "entry": 679.46,
+      "stop": 664.3243026682436,
+      "stop_dist_pct": 2.2276068247956364,
+      "size_pct": 95.0,
+      "leverage": 1.0,
+      "confidence": 1.0,
+      "reasoning": "MidVolCautious | STRONG_BEAR (P=1.00) | UPTREND (price > EMA50) => allocation=95% leverage=1.0x | stop=EMA50-0.5ATR=664.32",
+      "metadata": {
+        "atr": 11.2912,
+        "ema50": 669.9699,
+        "trend_intact": true,
+        "trend": "UPTREND (price > EMA50)",
+        "vol_regime": "MID"
+      },
+      "approved": true,
+      "adj_size_pct": 4.0,
+      "rejection": "",
+      "modifications": [
+        "size 95.0% -> 44.9% (1% risk cap: $1000 / $15.14 stop-dist)",
+        "size 44.9% -> 29.9% (overnight gap risk: 3x stop-through <= 2% portfolio)",
+        "size 29.9% -> 4.0% (max single position 4%)"
+      ]
+    },
+    {
+      "symbol": "QQQ",
+      "direction": "LONG",
+      "strategy": "MidVolCautious",
+      "entry": 611.07,
+      "stop": 593.3449033845487,
+      "stop_dist_pct": 2.9006654909341516,
+      "size_pct": 95.0,
+      "leverage": 1.0,
+      "confidence": 1.0,
+      "reasoning": "MidVolCautious | STRONG_BEAR (P=1.00) | UPTREND (price > EMA50) => allocation=95% leverage=1.0x | stop=EMA50-0.5ATR=593.34",
+      "metadata": {
+        "atr": 10.9231,
+        "ema50": 598.8065,
+        "trend_intact": true,
+        "trend": "UPTREND (price > EMA50)",
+        "vol_regime": "MID"
+      },
+      "approved": true,
+      "adj_size_pct": 4.0,
+      "rejection": "",
+      "modifications": [
+        "size 95.0% -> 34.5% (1% risk cap: $1000 / $17.73 stop-dist)",
+        "size 34.5% -> 23.0% (overnight gap risk: 3x stop-through <= 2% portfolio)",
+        "size 23.0% -> 4.0% (max single position 4%)"
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "direction": "LONG",
+      "strategy": "MidVolCautious",
+      "entry": 260.48,
+      "stop": 255.63213802762994,
+      "stop_dist_pct": 1.8611263714565736,
+      "size_pct": 95.0,
+      "leverage": 1.0,
+      "confidence": 1.0,
+      "reasoning": "MidVolCautious | STRONG_BEAR (P=1.00) | UPTREND (price > EMA50) => allocation=95% leverage=1.0x | stop=EMA50-0.5ATR=255.63",
+      "metadata": {
+        "atr": 5.8986,
+        "ema50": 258.5814,
+        "trend_intact": true,
+        "trend": "UPTREND (price > EMA50)",
+        "vol_regime": "MID"
+      },
+      "approved": true,
+      "adj_size_pct": 2.0000000000000004,
+      "rejection": "",
+      "modifications": [
+        "size 95.0% -> 53.7% (1% risk cap: $1000 / $4.85 stop-dist)",
+        "size 53.7% -> 35.8% (overnight gap risk: 3x stop-through <= 2% portfolio)",
+        "size 35.8% -> 4.0% (max single position 4%)",
+        "size 4.0% -> 2.0% (total exposure cap 10%, current=8.0%)"
+      ]
+    },
+    {
+      "symbol": "MSFT",
+      "direction": "LONG",
+      "strategy": "MidVolCautious",
+      "entry": 370.87,
+      "stop": 394.22577954467397,
+      "stop_dist_pct": -6.297565061793612,
+      "size_pct": 60.0,
+      "leverage": 1.0,
+      "confidence": 1.0,
+      "reasoning": "MidVolCautious | STRONG_BEAR (P=1.00) | NO-TREND (price \u2264 EMA50) => allocation=60% leverage=1.0x | stop=EMA50-0.5ATR=394.23",
+      "metadata": {
+        "atr": 8.4694,
+        "ema50": 398.4605,
+        "trend_intact": false,
+        "trend": "NO-TREND (price \u2264 EMA50)",
+        "vol_regime": "MID"
+      },
+      "approved": false,
+      "adj_size_pct": 0,
+      "rejection": "REJECTED: stop-loss (394.23) >= entry (370.87) -- invalid",
+      "modifications": []
+    },
+    {
+      "symbol": "NVDA",
+      "direction": "LONG",
+      "strategy": "MidVolCautious",
+      "entry": 188.63,
+      "stop": 178.22194610548226,
+      "stop_dist_pct": 5.517708686061463,
+      "size_pct": 95.0,
+      "leverage": 1.0,
+      "confidence": 1.0,
+      "reasoning": "MidVolCautious | STRONG_BEAR (P=1.00) | UPTREND (price > EMA50) => allocation=95% leverage=1.0x | stop=EMA50-0.5ATR=178.22",
+      "metadata": {
+        "atr": 5.387,
+        "ema50": 180.9154,
+        "trend_intact": true,
+        "trend": "UPTREND (price > EMA50)",
+        "vol_regime": "MID"
+      },
+      "approved": false,
+      "adj_size_pct": 0,
+      "rejection": "REJECTED: max concurrent positions (3) reached",
+      "modifications": []
+    },
+    {
+      "symbol": "GOOGL",
+      "direction": "LONG",
+      "strategy": "MidVolCautious",
+      "entry": 317.24,
+      "stop": 300.80460562221276,
+      "stop_dist_pct": 5.180744665801049,
+      "size_pct": 95.0,
+      "leverage": 1.0,
+      "confidence": 1.0,
+      "reasoning": "MidVolCautious | STRONG_BEAR (P=1.00) | UPTREND (price > EMA50) => allocation=95% leverage=1.0x | stop=EMA50-0.5ATR=300.80",
+      "metadata": {
+        "atr": 8.5796,
+        "ema50": 305.0944,
+        "trend_intact": true,
+        "trend": "UPTREND (price > EMA50)",
+        "vol_regime": "MID"
+      },
+      "approved": false,
+      "adj_size_pct": 0,
+      "rejection": "REJECTED: max concurrent positions (3) reached",
+      "modifications": []
+    }
+  ]
+}
